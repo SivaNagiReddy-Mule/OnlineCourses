@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CourseTube - Programming Courses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-button menu-toggle" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#home" aria-label="CourseTube home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">CourseTube</span>
+      </a>
+    </div>
+
+    <form class="search-form" role="search">
+      <input id="courseSearch" type="search" placeholder="Search programming courses" autocomplete="off">
+      <button class="search-button" type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+    </form>
+
+    <div class="topbar-right">
+      <button class="icon-button" aria-label="Create playlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon-button" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+      </button>
+      <button class="sign-in" id="profileButton" type="button">Profile</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav-group" aria-label="Main navigation">
+      <a class="nav-item active" href="#home" data-filter="all">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="nav-item" href="#courses" data-filter="language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+        <span>Languages</span>
+      </a>
+      <a class="nav-item" href="#courses" data-filter="web">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18"/></svg>
+        <span>Web Tech</span>
+      </a>
+      <a class="nav-item" href="#courses" data-filter="framework">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7zM12 12l8-5M12 12 4 7M12 12v9"/></svg>
+        <span>Frameworks</span>
+      </a>
+      <a class="nav-item" href="#courses" data-filter="data">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 6c0 2 16 2 16 0M4 12c0 2 16 2 16 0"/></svg>
+        <span>Data & AI</span>
+      </a>
+    </nav>
+
+    <section class="nav-group">
+      <h2 class="nav-heading">Learning Paths</h2>
+      <a class="nav-item" href="#courses" data-filter="beginner">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5h14v14M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>Beginner</span>
+      </a>
+      <a class="nav-item" href="#courses" data-filter="project">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM9 7V4h6v3"/></svg>
+        <span>Projects</span>
+      </a>
+      <a class="nav-item" href="#courses" data-filter="certificate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3zM9 8h6M9 12h6"/></svg>
+        <span>Certificates</span>
+      </a>
+    </section>
+
+    <section class="nav-group channel-list">
+      <h2 class="nav-heading">Top Channels</h2>
+      <a class="channel-item" href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener">
+        <span class="avatar">f</span>
+        <span>freeCodeCamp</span>
+      </a>
+      <a class="channel-item" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">
+        <span class="avatar">C</span>
+        <span>Harvard CS50</span>
+      </a>
+      <a class="channel-item" href="https://developer.mozilla.org/en-US/curriculum/" target="_blank" rel="noopener">
+        <span class="avatar">M</span>
+        <span>MDN Curriculum</span>
+      </a>
+    </section>
+
+    <footer class="side-footer">
+      <a href="#about">About</a>
+      <a href="#profile">Profile</a>
+      <a href="#courses">Courses</a>
+    </footer>
+  </aside>
+
+  <main class="content" id="home">
+    <section class="hero-section" id="about">
+      <div class="hero-copy">
+        <span class="hero-kicker">Curated Programming Courses</span>
+        <h1>Learn coding with a course library that feels fast, visual, and focused.</h1>
+        <p>Search Python, Java, web development, frameworks, data, AI, and project-based courses with real YouTube thumbnails and direct watch links.</p>
+        <div class="hero-actions">
+          <a class="neutral-button" href="#courses">Browse courses</a>
+          <button class="hero-profile" id="heroProfileButton" type="button">View profile</button>
+        </div>
+        <div class="hero-metrics" aria-label="Course library stats">
+          <span><strong>32</strong> Courses</span>
+          <span><strong>7</strong> Tracks</span>
+          <span><strong>100%</strong> Watch links</span>
+        </div>
+      </div>
+      <div class="hero-board" aria-hidden="true">
+        <div class="hero-preview">
+          <div class="preview-top">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="preview-video">
+            <span class="play-dot"></span>
+          </div>
+          <div class="preview-lines">
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="hero-tile large">Python<br><span>Beginner path</span></div>
+        <div class="hero-tile">React<br><span>Frontend projects</span></div>
+        <div class="hero-tile red">Java<br><span>Backend APIs</span></div>
+        <div class="hero-tile cream">AI<br><span>Data skills</span></div>
+      </div>
+    </section>
+
+    <section class="profile-strip" id="profile" aria-label="Learner profile" role="button" tabindex="0">
+      <div class="profile-avatar">S</div>
+      <div class="profile-copy">
+        <h2>Student Profile</h2>
+        <p>Goal: become a job-ready developer through Python, Java, JavaScript, backend, frontend, and framework practice.</p>
+      </div>
+      <div class="profile-stats">
+        <span><strong id="courseCount">0</strong> courses</span>
+        <span><strong>8</strong> paths</span>
+      </div>
+    </section>
+
+    <section class="chips" aria-label="Course filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="language">Languages</button>
+      <button class="chip" data-filter="web">Web</button>
+      <button class="chip" data-filter="framework">Frameworks</button>
+      <button class="chip" data-filter="data">Data & AI</button>
+      <button class="chip" data-filter="project">Projects</button>
+      <button class="chip" data-filter="certificate">Certificates</button>
+    </section>
+
+    <section class="section-head" id="courses">
+      <h2>Available Courses</h2>
+      <p id="resultsText">Showing all courses</p>
+    </section>
+
+    <section class="course-grid" id="courseGrid" aria-live="polite"></section>
+
+    <section class="empty-state" id="emptyState" hidden>
+      <h2>No courses found</h2>
+      <p>Try searching for Python, Java, React, backend, frontend, SQL, AI, or projects.</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-head">
+        <h2 id="profileModalTitle">Learner Profile</h2>
+        <button class="icon-button" id="closeProfile" type="button" aria-label="Close profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-profile">
+        <div class="profile-avatar modal-avatar">S</div>
+        <div>
+          <h3 id="profileName">Student Learner</h3>
+          <p id="profileBio">Preparing for full-stack programming roles.</p>
+        </div>
+      </div>
+      <div class="modal-grid">
+        <span><strong id="profileFocus">Python</strong> Focus</span>
+        <span><strong id="profileLevel">Beginner</strong> Level</span>
+        <span><strong id="profileHours">42h</strong> Watched</span>
+        <span><strong id="profileGoal">Full Stack</strong> Goal</span>
+      </div>
+      <p class="modal-note" id="profileNote">Click Profile again to see a refreshed sample learner detail.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
